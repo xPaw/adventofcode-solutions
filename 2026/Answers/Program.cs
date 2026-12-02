@@ -101,38 +101,10 @@ if (runs > 0)
 	min = max;
 	runTimes[0] = max;
 
-	Console.Write("Part 1: ");
-	Console.ForegroundColor = ConsoleColor.Green;
-	Console.WriteLine(solution.Part1);
-	Console.ResetColor();
-
-	Console.Write("Part 2: ");
-	Console.ForegroundColor = ConsoleColor.Green;
-	Console.WriteLine(solution.Part2);
-	Console.ResetColor();
-
-	if (solution.Part1 == solution.Part2)
-	{
-		Console.WriteLine("This should never happen, just here so compiler doesn't optimize away");
-	}
-
 	var correct = Solver.Answers[day];
 
-	if (correct.Part1 != solution.Part1)
-	{
-		Console.ForegroundColor = ConsoleColor.Yellow;
-		Console.Write("Part 1 answer is wrong, expected: ");
-		Console.WriteLine(correct.Part1);
-		Console.ResetColor();
-	}
-
-	if (correct.Part2 != solution.Part2)
-	{
-		Console.ForegroundColor = ConsoleColor.Yellow;
-		Console.Write("Part 2 answer is wrong, expected: ");
-		Console.WriteLine(correct.Part2);
-		Console.ResetColor();
-	}
+	PrintPart(1, solution.Part1, correct.Part1);
+	PrintPart(2, solution.Part2, correct.Part2);
 }
 
 for (var i = 1; i < runs; i++)
@@ -195,6 +167,29 @@ else
 }
 
 return 0;
+
+static void PrintPart(int part, string actual, string expected)
+{
+	Console.Write($"Part {part}: ");
+
+	if (actual == expected)
+	{
+		Console.ForegroundColor = ConsoleColor.Green;
+		Console.WriteLine(actual);
+	}
+	else if (string.IsNullOrEmpty(expected) || expected == "0")
+	{
+		Console.ForegroundColor = ConsoleColor.Cyan;
+		Console.WriteLine(actual);
+	}
+	else
+	{
+		Console.ForegroundColor = ConsoleColor.Yellow;
+		Console.WriteLine($"{actual} (wrong, expected: {expected})");
+	}
+
+	Console.ResetColor();
+}
 
 static int TestAllDays()
 {
