@@ -6,7 +6,7 @@ namespace AdventOfCode;
 [Answer(4)]
 public class Day4 : IAnswer
 {
-	public Solution Solve(string input)
+	public Solution Solve(ReadOnlySpan<char> input)
 	{
 		var part1 = 0;
 		var stride = 0;
@@ -21,7 +21,7 @@ public class Day4 : IAnswer
 
 		var part2 = Check(all[..stride]);
 
-		return new(part1.ToString(), part2.ToString());
+		return new(part1, part2);
 	}
 
 	private static int Check(ReadOnlySpan<char> line)

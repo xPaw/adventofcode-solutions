@@ -7,21 +7,13 @@ public partial class Solver
 {
 	public static int AvailableDays => Answers.Length - 1;
 
-	private static partial IAnswer CreateSolutionInstance(int day);
+	public static partial Solution Solve(int day, ReadOnlySpan<char> data);
 
-	public static Solution Solve(int day, string data)
+	public static (Value, Value, Value, Value) SolveExample(int day)
 	{
-		var solution = CreateSolutionInstance(day);
-		return solution.Solve(data);
-	}
-
-	public static (string, string, string, string) SolveExample(int day)
-	{
-		var daySolver = CreateSolutionInstance(day);
-
 		var stopWatch = new Stopwatch();
 		stopWatch.Start();
-		var solution = daySolver.Solve(DataExamples[day]);
+		var solution = Solve(day, DataExamples[day]);
 		stopWatch.Stop();
 
 		Console.Write("Example solution: ");

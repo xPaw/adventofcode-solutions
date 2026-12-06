@@ -137,7 +137,7 @@ if (runs > 1)
 	Console.ForegroundColor = ConsoleColor.Blue;
 	Console.Write("{0:F6}", runTimes[runTimes.Length / 2]);
 	Console.ResetColor();
-	Console.Write("ms mean for ");
+	Console.Write("ms median for ");
 	Console.ForegroundColor = ConsoleColor.Blue;
 	Console.Write(runs);
 	Console.ResetColor();
@@ -168,7 +168,7 @@ else
 
 return 0;
 
-static void PrintPart(int part, string actual, string expected)
+static void PrintPart(int part, Value actual, Value expected)
 {
 	Console.Write($"Part {part}: ");
 
@@ -177,7 +177,7 @@ static void PrintPart(int part, string actual, string expected)
 		Console.ForegroundColor = ConsoleColor.Green;
 		Console.WriteLine(actual);
 	}
-	else if (string.IsNullOrEmpty(expected) || expected == "0")
+	else if (expected == default)
 	{
 		Console.ForegroundColor = ConsoleColor.Cyan;
 		Console.WriteLine(actual);
@@ -193,7 +193,7 @@ static void PrintPart(int part, string actual, string expected)
 
 static int TestAllDays()
 {
-	static void Assert(string expected, string actual)
+	static void Assert(Value expected, Value actual)
 	{
 		if (expected != actual)
 		{
@@ -252,10 +252,11 @@ static void BenchmarkAllDays()
 
 		var stopWatch = new Stopwatch();
 		double total = 0d;
+		var timed = 0;
 
 		Solver.Solve(day, data); // warmup
 
-		for (var i = 1; i < runs; i++)
+		while (timed < runs)
 		{
 			stopWatch.Restart();
 			Solver.Solve(day, data);
@@ -263,6 +264,7 @@ static void BenchmarkAllDays()
 
 			var elapsed = stopWatch.Elapsed.TotalMilliseconds;
 			total += elapsed;
+			timed++;
 
 			if (elapsed >= 100)
 			{
@@ -274,9 +276,9 @@ static void BenchmarkAllDays()
 			}
 		}
 
-		Console.Write($"{runs,-4} ");
+		Console.Write($"{timed,-4} ");
 
-		var time = total / runs;
+		var time = total / timed;
 		combined += time;
 
 		Console.ForegroundColor = time switch

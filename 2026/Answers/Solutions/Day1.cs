@@ -7,7 +7,7 @@ namespace AdventOfCode;
 [Answer(1)]
 public class Day1 : IAnswer
 {
-	public Solution Solve(string input)
+	public Solution Solve(ReadOnlySpan<char> input)
 	{
 		var counts = new Dictionary<int, int>();
 
@@ -27,6 +27,6 @@ public class Day1 : IAnswer
 		var part1 = sorted[^1] * sorted[^2] * sorted[^3];
 		var part2 = sorted[0] * sorted[1] * sorted[2];
 
-		return new(part1.ToString(), part2.ToString());
+		return new(part1, part2);
 	}
 }

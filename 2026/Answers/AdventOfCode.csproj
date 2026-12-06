@@ -5,11 +5,7 @@
     <RootNamespace>AdventOfCode</RootNamespace>
     <Nullable>enable</Nullable>
     <TieredCompilation>false</TieredCompilation>
-    <NoWarn>CA1822</NoWarn>
-    <PublishTrimmed>true</PublishTrimmed>
     <PublishAot>true</PublishAot>
-    <PublishReadyToRun>true</PublishReadyToRun>
-    <TieredPGO>true</TieredPGO>
     <BuiltInComInteropSupport Condition=" '$(NO_BENCHMARK)' == '' ">true</BuiltInComInteropSupport>
     <DefineConstants Condition=" '$(NO_BENCHMARK)' != '' ">$(DefineConstants);NO_BENCHMARK</DefineConstants>
     <CheckForOverflowUnderflow Condition="'$(Configuration)'=='Debug'">True</CheckForOverflowUnderflow>
@@ -24,7 +20,7 @@
       <Link>DataExamples\%(Filename)%(Extension)</Link>
     </AdditionalFiles>
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition=" '$(NO_BENCHMARK)' == '' ">
     <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
   </ItemGroup>
   <ItemGroup>

@@ -7,7 +7,7 @@ namespace AdventOfCode;
 [Answer(6)]
 public class Day6 : IAnswer
 {
-	public Solution Solve(string input)
+	public Solution Solve(ReadOnlySpan<char> input)
 	{
 		var part1 = 0;
 		var wires = new Dictionary<int, HashSet<int>>();
@@ -97,7 +97,7 @@ public class Day6 : IAnswer
 		var y = targetY + gx * xStepY + gy * yStepY;
 		var part2 = $"{x},{y}";
 
-		return new(part1.ToString(), part2);
+		return new(part1, part2);
 	}
 
 	private static Dictionary<int, int> Bfs(Dictionary<int, HashSet<int>> wires, int start)

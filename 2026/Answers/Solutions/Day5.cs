@@ -8,14 +8,13 @@ namespace AdventOfCode;
 [Answer(5)]
 public class Day5 : IAnswer
 {
-	public Solution Solve(string input)
+	public Solution Solve(ReadOnlySpan<char> input)
 	{
-		var span = input.AsSpan();
 		var buttons = new List<Func<int, int>>(16);
 
-		foreach (var range in span.Split(' '))
+		foreach (var range in input.Split(' '))
 		{
-			var token = span[range][1..^1];
+			var token = input[range][1..^1];
 
 			if (token.Length > 1 && token[1] == '-')
 			{
@@ -95,7 +94,7 @@ public class Day5 : IAnswer
 			}
 		}
 
-		return new(part1.ToString(), part2.ToString());
+		return new(part1, part2);
 	}
 
 	private static int Multiply(int value, int factor) => value * factor;
