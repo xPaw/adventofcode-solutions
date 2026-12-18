@@ -1,6 +1,7 @@
+param([int] $Day = (Get-Date).Day)
+
 $ErrorActionPreference = "Stop"
 
-$Day = (Get-Date).Day
 $Year = (Get-Date).Year
 
 foreach ($Folder in "Data", "DataExamples") {

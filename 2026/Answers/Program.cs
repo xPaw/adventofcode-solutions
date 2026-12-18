@@ -14,7 +14,7 @@ using Perfolizer.Horology;
 Console.OutputEncoding = Encoding.UTF8;
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 
-var day = DateTime.Today.Day;
+var day = Solver.AnswersExample.Length - 1;
 var runs = 1;
 
 if (args.Length > 0)
