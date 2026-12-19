@@ -11,13 +11,12 @@ public record struct Coord(int X, int Y)
 	public static Coord operator -(Coord a, Coord b) => new(a.X - b.X, a.Y - b.Y);
 	public static Coord operator -(Coord a, (int X, int Y) b) => new(a.X - b.X, a.Y - b.Y);
 
-	public readonly static Coord[] Directions =
-	[
-		new Coord(0, 1), // down
-		new Coord(1, 0), // right
-		new Coord(-1, 0), // left
-		new Coord(0, -1), // up
-	];
+	public readonly static Coord Up = new(0, -1);
+	public readonly static Coord Down = new(0, 1);
+	public readonly static Coord Left = new(-1, 0);
+	public readonly static Coord Right = new(1, 0);
+
+	public readonly static Coord[] Directions = [Down, Right, Left, Up];
 }
 
 public readonly ref struct ReadOnlyGrid
